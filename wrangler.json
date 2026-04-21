@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sandbox-website-template",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "./src/api/index.ts",
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "slgc59cdh71rx7632fauic1vics6ubac",
+      "database_id": "3135e758-8437-4d6b-b2b4-041a43569add",
+      "migrations_dir": "src/api/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "bucket_name": "slgc59cdh71rx7632fauic1vics6ubac",
+      "binding": "BUCKET"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "NEXTDNS_PROFILE_ID": "48899e",
+    "ALERT_EMAIL": "Josymarpires@gmail.com"
+  }
+}
